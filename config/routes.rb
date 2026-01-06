@@ -1,4 +1,11 @@
 Rails.application.routes.draw do
+
+  root "schedules#index"
+  resources :schedules
+  get "schedules/index"
+  get "schedules/show"
+  get "schedules/new"
+  get "schedules/edit"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

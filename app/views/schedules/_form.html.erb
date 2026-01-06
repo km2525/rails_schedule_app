@@ -1,0 +1,53 @@
+<%= form_with model: schedule, local: true do |f| %>
+
+  <!-- タイトル -->
+  <div class="mb-4">
+    <%= f.label :title, class: "form-label fw-bold" do %>
+      タイトル <span class="text-danger">*</span>
+    <% end %>
+    <%= f.text_field :title,
+          class: "form-control",
+          placeholder: "タイトル" %>
+  </div>
+
+  <!-- 開始日・終了日 -->
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <%= f.label :start_date, class: "form-label fw-bold" do %>
+        開始日 <span class="text-danger">*</span>
+      <% end %>
+      <%= f.date_field :start_date, class: "form-control" %>
+    </div>
+
+    <div class="col-md-6">
+      <%= f.label :end_date, class: "form-label fw-bold" do %>
+        終了日 <span class="text-danger">*</span>
+      <% end %>
+      <%= f.date_field :end_date, class: "form-control" %>
+    </div>
+  </div>
+
+  <!-- 終日チェック -->
+  <div class="form-check mb-4">
+    <%= f.check_box :all_day, class: "form-check-input" %>
+    <%= f.label :all_day,
+          "終日の場合はチェックを入れます",
+          class: "form-check-label" %>
+  </div>
+
+  <!-- メモ -->
+  <div class="mb-4">
+    <%= f.label :memo, "スケジュールメモ", class: "form-label fw-bold" %>
+    <%= f.text_area :memo,
+          class: "form-control",
+          rows: 5,
+          placeholder: "メモを入力する" %>
+  </div>
+
+  <!-- ボタン -->
+  <div class="d-flex justify-content-end gap-3">
+    <%= link_to "キャンセル", schedules_path, class: "btn btn-outline-secondary" %>
+    <%= f.submit "保存", class: "btn btn-primary px-4" %>
+  </div>
+
+<% end %>
