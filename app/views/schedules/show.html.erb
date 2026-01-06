@@ -1,0 +1,47 @@
+<!-- 戻るリンク -->
+<div class="mb-3">
+  <%= link_to "← 一覧に戻る", schedules_path, class: "text-decoration-none fw-bold" %>
+</div>
+
+<!-- タイトル＋編集ボタン -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="mb-0">編集の動作確認</h1>
+
+  <%= link_to edit_schedule_path(@schedule),
+        class: "btn btn-outline-primary d-flex align-items-center gap-2" do %>
+    ✏️ 編集
+  <% end %>
+</div>
+
+<!-- 詳細カード -->
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <table class="table mb-0">
+      <tbody>
+        <tr>
+          <th class="bg-light w-25">開始日</th>
+          <td><%= @schedule.start_date %></td>
+        </tr>
+
+        <tr>
+          <th class="bg-light">終了日</th>
+          <td><%= @schedule.end_date %></td>
+        </tr>
+
+        <tr>
+          <th class="bg-light">終日</th>
+          <td>
+            <%= @schedule.all_day ? "終日" : "" %>
+          </td>
+        </tr>
+
+        <tr>
+          <th class="bg-light">スケジュールメモ</th>
+          <td>
+            <%= simple_format(@schedule.memo.presence || "—") %>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

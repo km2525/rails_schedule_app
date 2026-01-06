@@ -1,0 +1,55 @@
+<h1 class="mb-4">予定一覧</h1>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div></div>
+  <%= link_to "＋ 新規追加", new_schedule_path, class: "btn btn-primary" %>
+</div>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>タイトル</th>
+          <th>開始日</th>
+          <th>終了日</th>
+          <th>終日</th>
+          <th>更新日時</th>
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% @schedules.each do |schedule| %>
+          <tr>
+            <td><%= schedule.id %></td>
+            <td><%= schedule.title %></td>
+            <td><%= schedule.start_date.strftime("%Y-%m-%d") %></td>
+            <td><%= schedule.end_date.strftime("%Y-%m-%d") %></td>
+            <td class="text-center"><%= schedule.all_day ? "○" : "" %></td>
+            <td><%= schedule.updated_at.strftime("%Y/%m/%d %H:%M") %></td>
+            <td>
+              <%= link_to "詳細", schedule_path(schedule), class: "me-2" %>
+              <%= link_to "編集", edit_schedule_path(schedule), class: "me-2" %>
+              <%= link_to "削除",
+                    schedule_path(schedule),
+                    data: { turbo_method: :delete, turbo_confirm: "予定を削除しますか？" } %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body d-flex justify-content-between">
+    <div>
+      <strong>予定合計</strong> <%= @schedules.count %> 件
+    </div>
+    <div class="text-muted">
+      本日の日付 <%= Time.zone.today.strftime("%Y/%m/%d") %>
+    </div>
+  </div>
+</div>
